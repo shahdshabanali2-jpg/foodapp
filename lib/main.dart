@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:taskf1/views/food_page.dart';
 import 'package:taskf1/views/track_order_page.dart';
+import 'package:taskf1/views/orders_page.dart';
+
 void main() {
-  runApp(
-    const MyApp(),
-  );
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -26,63 +26,103 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class MyHomePage extends StatelessWidget {
+class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key});
 
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
+  int _selectedIndex = 3;
   static const Color primaryOrange = Color(0xFFFF5540);
-  static const Color textBlack = Color(0xFF1A1A1A);
-  static const Color textGrey = Color(0xFF9E9E9E);
+
+  final List<Widget> _pages = [
+    const Center(child: Text('الحساب')),
+    OrdersPage(),
+    const Center(child: Text('المفضلة')),
+    const HomeContent(),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: BottomNavigationBar(
-        selectedItemColor: Colors.redAccent,
+        selectedItemColor: primaryOrange,
         unselectedItemColor: Colors.grey,
         type: BottomNavigationBarType.fixed,
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: ''),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.shopping_basket_outlined),
-            label: '',
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.favorite_border), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: ''),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'الحساب'),
+          BottomNavigationBarItem(icon: Icon(Icons.shopping_basket_outlined), label: 'الطلبات'),
+          BottomNavigationBarItem(icon: Icon(Icons.favorite_border), label: 'المفضلة'),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'الرئيسية'),
         ],
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+      body: _pages[_selectedIndex],
+    );
+  }
+}
+
+class HomeContent extends StatelessWidget {
+  const HomeContent({super.key});
+
+  static const Color primaryOrange = Color(0xFFFF5540);
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 20),
+            // رأس الصفحة
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    margin: const EdgeInsetsDirectional.only(start: 12),
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.black,
-                    ),
-                    child: Image.asset('images/user.png', fit: BoxFit.cover),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  Row(
                     children: [
-                      const Text(
-                        'الموقع الحالي',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
                           color: Colors.black,
                         ),
+                        clipBehavior: Clip.antiAlias,
+                        child: Image.asset(
+                          'images/user.png',
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              const Icon(Icons.person, color: Colors.white),
+                        ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '19 الشيخ احمد الصاوي , مدينة نصر',
-                        style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                      const SizedBox(width: 12),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'الموقع الحالي',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '19 الشيخ احمد الصاوي , مدينة نصر',
+                            style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -93,243 +133,156 @@ class MyHomePage extends StatelessWidget {
                   ),
                 ],
               ),
-
-              const SizedBox(height: 20),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                child: TextField(
-                  decoration: InputDecoration(
-                    hintText: 'تبحث عن وجبه معينه ؟',
-                    hintStyle: const TextStyle(color: Color(0xFFFF5540)),
-                    prefixIcon: const Icon(
-                      Icons.search,
-                      color: Color(0xFFFF5540),
-                    ),
-                    filled: false,
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(100),
-                      borderSide: const BorderSide(
-                        color: Color(0xFFFF5540),
-                        width: 2,
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(100),
-                      borderSide: const BorderSide(
-                        color: Color(0xFFFF5540),
-                        width: 2,
-                      ),
-                    ),
+            ),
+            const SizedBox(height: 20),
+            // شريط البحث
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: 'تبحث عن وجبه معينه ؟',
+                  hintStyle: const TextStyle(color: primaryOrange),
+                  prefixIcon: const Icon(Icons.search, color: primaryOrange),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(100),
+                    borderSide: const BorderSide(color: primaryOrange, width: 2),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(100),
+                    borderSide: const BorderSide(color: primaryOrange, width: 2),
                   ),
                 ),
               ),
-
-              const SizedBox(height: 20),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
+            ),
+            const SizedBox(height: 20),
+            // فئات الطعام أفقية
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              child: Row(
                 children: [
-                  Column(
-                    children: [
-                      Container(
-                        height: 103,
-                        width: 80,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFF5540),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(20),
-                          child: Image.asset(
-                            'images/burger.png',
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        'وجبات سريعة',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Container(
-                        height: 103,
-                        width: 80,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFCCAC4),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(20),
-                          child: Image.asset(
-                            'images/checken.png',
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        'مشويات',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Container(
-                        height: 103,
-                        width: 80,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF00A991),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(20),
-                          child: Image.asset(
-                            'images/seafood.png',
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        'ماكولات بحرية',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Container(
-                        height: 103,
-                        width: 80,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFB0E4DD),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(20),
-                          child: Image.asset(
-                            'images/meat.png',
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        'لحوم',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
+                  const SizedBox(width: 12),
+                  _buildCategory('images/burger.png', 'وجبات سريعة', const Color(0xFFFF5540)),
+                  const SizedBox(width: 15),
+                  _buildCategory('images/checken.png', 'مشويات', const Color(0xFFFCCAC4)),
+                  const SizedBox(width: 15),
+                  _buildCategory('images/seafood.png', 'ماكولات بحرية', const Color(0xFF00A991)),
+                  const SizedBox(width: 15),
+                  _buildCategory('images/meat.png', 'لحوم', const Color(0xFFB0E4DD)),
+                  const SizedBox(width: 12),
                 ],
               ),
-
-              const SizedBox(height: 20),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const FoodPage(),
-                      ),
-                    );
-                  },
-                  child: Container(
-                    height: 180,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      image: const DecorationImage(
-                        image: AssetImage('images/big burger.jpg'),
-                        fit: BoxFit.cover,
-                      ),
-                      borderRadius: BorderRadius.circular(25),
+            ),
+            const SizedBox(height: 20),
+            // صورة كبيرة
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const FoodPage()),
+                  );
+                },
+                child: Container(
+                  height: 180,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    image: const DecorationImage(
+                      image: AssetImage('images/big burger.jpg'),
+                      fit: BoxFit.cover,
                     ),
+                    borderRadius: BorderRadius.circular(25),
                   ),
                 ),
               ),
-
-              const SizedBox(height: 20),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const TrackOrderPage(),
-                      ),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: primaryOrange,
-                    minimumSize: const Size(double.infinity, 50),
-                  ),
-                  child: const Text(
-                    'اذهبي إلى صفحة تتبع الطلب',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
+            ),
+            const SizedBox(height: 20),
+            // زر تتبع الطلب
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const TrackOrderPage()),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: primaryOrange,
+                  minimumSize: const Size(double.infinity, 50),
+                ),
+                child: const Text(
+                  'اذهبي إلى صفحة تتبع الطلب',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
-
-              const SizedBox(height: 25),
-
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Text(
-                    '🔥 الأفضل خلال اليوم',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
-                      color: Color(0xFF1A1A1A),
-                    ),
+            ),
+            const SizedBox(height: 25),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  '🔥 الأفضل خلال اليوم',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: Color(0xFF1A1A1A),
                   ),
                 ),
               ),
-
-              const SizedBox(height: 15),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Row(
-                  children: [
-                    Expanded(child: _buildProductCard()),
-                    const SizedBox(width: 15),
-                    Expanded(child: _buildProductCard()),
-                  ],
-                ),
+            ),
+            const SizedBox(height: 15),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                children: [
+                  Expanded(child: _buildProductCard()),
+                  const SizedBox(width: 15),
+                  Expanded(child: _buildProductCard()),
+                ],
               ),
-
-              const SizedBox(height: 40),
-            ],
-          ),
+            ),
+            const SizedBox(height: 40),
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _buildCategory(String imagePath, String label, Color bgColor) {
+    return Column(
+      children: [
+        Container(
+          height: 103,
+          width: 80,
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Image.asset(
+              imagePath,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) =>
+                  const Icon(Icons.fastfood, color: Colors.white),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
     );
   }
 
@@ -338,7 +291,15 @@ class MyHomePage extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFF9F9F9),
         borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey,
+            blurRadius: 5,
+            spreadRadius: 2,
+          ),
+        ],
       ),
+      clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
           Padding(
@@ -353,7 +314,12 @@ class MyHomePage extends StatelessWidget {
                     color: const Color(0xFFFEECEB),
                     borderRadius: BorderRadius.circular(15),
                   ),
-                  child: Image.asset('images/burger.png', fit: BoxFit.contain),
+                  child: Image.asset(
+                    'images/burger.png',
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) =>
+                        const Icon(Icons.image, color: Colors.grey),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 const Text(
