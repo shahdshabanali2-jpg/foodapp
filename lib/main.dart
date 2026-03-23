@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:taskf1/views/food_page.dart';
-
+import 'package:taskf1/views/track_order_page.dart';
 void main() {
   runApp(
-    MyApp(),
+    const MyApp(),
   );
 }
 
@@ -17,7 +17,10 @@ class MyApp extends StatelessWidget {
       locale: const Locale('ar'),
       home: const MyHomePage(),
       builder: (context, child) {
-        return Directionality(textDirection: TextDirection.rtl, child: child!);
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: child!,
+        );
       },
     );
   }
@@ -265,6 +268,33 @@ class MyHomePage extends StatelessWidget {
                 ),
               ),
 
+              const SizedBox(height: 20),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const TrackOrderPage(),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: primaryOrange,
+                    minimumSize: const Size(double.infinity, 50),
+                  ),
+                  child: const Text(
+                    'اذهبي إلى صفحة تتبع الطلب',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+
               const SizedBox(height: 25),
 
               const Padding(
@@ -303,7 +333,7 @@ class MyHomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildProductCard() {
+  static Widget _buildProductCard() {
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xFFF9F9F9),
@@ -336,13 +366,16 @@ class MyHomePage extends StatelessWidget {
                 ),
                 const Text(
                   'وجبات سريعة 🍔',
-                  style: TextStyle(color: Color(0xFF9E9E9E), fontSize: 9),
+                  style: TextStyle(
+                    color: Color(0xFF9E9E9E),
+                    fontSize: 9,
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
+                  children: const [
+                    Text(
                       '150 ج.م',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
@@ -351,7 +384,7 @@ class MyHomePage extends StatelessWidget {
                       ),
                     ),
                     Row(
-                      children: const [
+                      children: [
                         Text(
                           '5.0',
                           style: TextStyle(
