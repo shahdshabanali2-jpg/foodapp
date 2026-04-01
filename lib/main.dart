@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:taskf1/views/food_page.dart';
+import 'package:taskf1/views/signup.dart';
 import 'package:taskf1/views/track_order_page.dart';
 import 'package:taskf1/views/orders_page.dart';
 
@@ -15,7 +16,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       locale: const Locale('ar'),
-      home: const MyHomePage(),
+      home: const Signup(),
       builder: (context, child) {
         return Directionality(
           textDirection: TextDirection.rtl,
